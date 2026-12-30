@@ -1,0 +1,21 @@
+output:
+  - failure
+  - execution_out
+
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: every check
+      run: pnpm run check
+
+    - name: audit of the staged change
+      run: pnpm exec fallow audit --staged --quiet
+
+    - name: lockfile matches the manifests
+      glob:
+        - '**/package.json'
+        - pnpm-workspace.yaml
+        - pnpm-lock.yaml
+      run: pnpm install --frozen-lockfile --lockfile-only

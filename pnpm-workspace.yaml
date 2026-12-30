@@ -1,0 +1,19 @@
+engineStrict: true
+strictPeerDependencies: true
+
+trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
+
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - '@viclafouch/*'
+
+permissions:
+  unused: prune
+  rules:
+    lefthook:
+      build: true
+
+skills:
+  dirs: []
