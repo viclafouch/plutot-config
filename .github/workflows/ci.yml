@@ -32,7 +32,9 @@ jobs:
       - run: pnpm run fallow
       # A frozen install skips `strictPeerDependencies`.
       - run: pnpm peers check --lockfile-only
+      # The first push of a repository has nothing before it to compare with.
       - name: Audit the change with Fallow
+        if: ${{ !github.event.created }}
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
         run: pnpm exec fallow audit --base "$BASE" --fail-on-weakening=test-weakened,threshold-lowered,suppression-added,security-check-removed,trusted-file-edited
