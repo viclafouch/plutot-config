@@ -1,6 +1,6 @@
 {
   "name": "@viclafouch/plutot-config",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "The rules that my projects share for plutot. A repository to copy for your team.",
   "keywords": [
     "config",
